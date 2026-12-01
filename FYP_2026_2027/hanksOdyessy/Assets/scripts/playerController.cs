@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
     public float gravity = -9.81f;
 
     // how sensitive the mouse is
-    //public float mouseSensitivity = 2f;
+    public float mouseSensitivity = 0.4f;
 
     // where Hank goes if he touches the floor
     public Transform spawnPoint;
@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour
     private CharacterController controller;
 
     // keeps track of looking up and down
-    //private float cameraRotation = 0f;
+    private float cameraRotation = 0f;
 
     // This stores the camera that follows behind Hank.
     public Transform playerCamera;
@@ -147,6 +147,9 @@ public class PlayerController : MonoBehaviour
 
 
         // REMOVED MOUSE MOVEMENT, TOO ANNOYING!!!!
+        // READDING MOUSE MOVEMENT CUS ITS ALSO ANNOYING NOT HAVING IT mouse movement for Hank
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+        transform.Rotate(Vector3.up * mouseX);
 
         // checks if Hank has fallen into a pit
     if (!hasFallen && transform.position.y < fallDeathHeight)

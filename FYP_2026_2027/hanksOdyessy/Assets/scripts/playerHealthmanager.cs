@@ -10,10 +10,12 @@ public class PlayerHealthManager : MonoBehaviour // PlayerHealthManager != Playe
     // Initialise Player Health Started At 3 Which Feels Good, you can see this above
     void Start()
     {
+
         Time.timeScale = 1f;
         currentHealth = maxHealth;
         Debug.Log("Player started with health: " + currentHealth); // adding for test purposes
 
+        // Returns Hank to the spawn point
         if (healthbar != null)
         {
             healthbar.UpdateHealthBar(maxHealth, currentHealth);
@@ -98,6 +100,13 @@ public class PlayerHealthManager : MonoBehaviour // PlayerHealthManager != Playe
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(false); // Hide Game Over Screen
+        }
+         // NEW CODE: Returns Hank to the spawn point
+        PlayerController player = GetComponentInParent<PlayerController>(); // ADITION
+
+        if (player != null)
+        {
+            player.Respawn();
         }
         // Resume Game
         Time.timeScale = 1f;
