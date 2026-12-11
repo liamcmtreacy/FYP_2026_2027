@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class LevelComplete : MonoBehaviour
 {
     // the LEVEL COMPLETE text on the screen
-    public GameObject levelCompleteText;
+    public GameObject endScreen;
 
     // the level complete sound
     public AudioClip woo;
@@ -17,7 +17,7 @@ public class LevelComplete : MonoBehaviour
     void Start()
     {
         // hides the text when the game starts
-        levelCompleteText.SetActive(false);
+        endScreen.SetActive(false);
 
         // makes sure the game is not paused
         Time.timeScale = 1f;
@@ -33,25 +33,39 @@ public class LevelComplete : MonoBehaviour
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
-    }
 
-
-    void OnTriggerEnter(Collider other)
-    {
-        // checks if Hank has touched the end platform
-        if (other.CompareTag("Player") && !levelCompleted)
+        if (Input.GetKeyDown(KeyCode.J) && !levelCompleted)
         {
-            // marks the level as completed
-            levelCompleted = true;
-
-            // shows the level complete text
-            levelCompleteText.SetActive(true);
-
-            // plays the sound
-            AudioSource.PlayClipAtPoint(woo, transform.position);
-
-            // stops the player from moving
-            Time.timeScale = 0f;
+            CompleteLevel();
         }
     }
+
+
+void OnTriggerEnter(Collider other)
+{
+    // checks if Hank has touched the end platform
+    if (other.CompareTag("Player") && !levelCompleted)
+    {
+        CompleteLevel();
+    }
 }
+   // Handles the level being completed
+void CompleteLevel()
+{
+    levelCompleted = true;
+
+    // shows the level complete text
+    endScreen.SetActive(true);
+
+    // plays the victory sound
+    AudioSource.PlayClipAtPoint(woo, transform.position);
+
+    // RANKING SYSTEM WILL GO HERE
+
+    // stops the game
+    Time.timeScale = 0f;
+}
+    
+}
+
+

@@ -53,16 +53,17 @@ public class PlayerHealthManager : MonoBehaviour // PlayerHealthManager != Playe
         // Check If Player Has No Health
         if (currentHealth <= 0)
         {
-            gameOver = true;
+        gameOver = true;
 
-            Debug.Log("HANK HAS BEEN DEFEATED!");
+        //Takes 100 points away from Hank every time he dies
+        ScoreManager.score = Mathf.Max(0, ScoreManager.score - 100); // THie idea is too give a punishment to the player
+        Debug.Log("HANK HAS BEEN DEFEATED!");
 
             if (gameOverPanel != null)
-            {
-                gameOverPanel.SetActive(true); // Show Game Over Screen
-            }
-
-            // Pause Game (no health, no game)
+        {
+            gameOverPanel.SetActive(true);
+        }
+            //Pause Game (no health, no game)
             Time.timeScale = 0f;
         }
     }
